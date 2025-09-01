@@ -2,6 +2,7 @@ import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
+import OtaHotUpdate
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -34,9 +35,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 
 class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
-  override func sourceURL(for bridge: RCTBridge) -> URL? {
-    self.bundleURL()
-  }
+  override func sourceURL(for bridge: RCTBridge!) -> URL! {
+  #if DEBUG
+    return RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+  #else
+    return OtaHotUpdate.getBundle()
+  #endif
+}
 
   override func bundleURL() -> URL? {
 #if DEBUG
